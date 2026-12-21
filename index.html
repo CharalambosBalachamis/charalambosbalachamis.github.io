@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charalambos Balachamis — Junior Data Analyst</title>
+  <style>
+    /* =====================================================================
+       Design Tokens & Reset (Self-contained, zero external dependencies)
+       ===================================================================== */
+    :root {
+      --bg: #0b0f17;
+      --card: rgba(17, 24, 39, 0.86);
+      --card-solid: #131c2e;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --pos: #34d399;
+      --neg: #f87171;
+      --warn: #fbbf24;
+      --radius: 16px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --max-w: 1120px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* =====================================================================
+       Subtle Animated Hero Background
+       ===================================================================== */
+    .hero-bg {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-bg::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 28% 35%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 72% 28%, rgba(99, 102, 241, 0.16), transparent 44%),
+        radial-gradient(circle at 52% 78%, rgba(52, 211, 153, 0.08), transparent 45%);
+      animation: drift 16s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes drift {
+      0%   { transform: translate3d(-2%, -1%, 0) scale(1); }
+      100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+    }
+
+    /* =====================================================================
+       Container & Navigation
+       ===================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* =====================================================================
+       Hero Section
+       ===================================================================== */
+    .hero {
+      padding: 58px 0 70px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    h1 .grad {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 660px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: clamp(0.98rem, 2vw, 1.1rem);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .pill {
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.72);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: rgba(30, 41, 59, 0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #0b0f17;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+      border-color: transparent;
+    }
+
+    /* =====================================================================
+       Uniform Scannable Project Cards
+       ===================================================================== */
+    main {
+      padding: 52px 0 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+      letter-spacing: -0.02em;
+      font-weight: 750;
+      line-height: 1.2;
+    }
+
+    .outcome-line {
+      color: #e2e8f0;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-top: 8px;
+      max-width: 720px;
+    }
+
+    /* 3 Big KPI Numbers Row */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-box {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+      font-weight: 750;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .kpi-value.pos { color: var(--pos); }
+    .kpi-value.accent { color: var(--accent); }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    /* 3 Short Scannable Bullets */
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .bullet-list li {
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.55;
+    }
+
+    .bullet-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .bullet-list strong {
+      color: var(--text);
+    }
+
+    /* Clickable Dashboard Image Frame */
+    .img-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .img-frame:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: auto;
+    }
+
+    .img-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(11, 15, 23, 0.9);
+      border-top: 1px solid var(--border);
+    }
+
+    /* =====================================================================
+       Pure CSS Horizontal Bar Chart (Project 3 Thesis)
+       ===================================================================== */
+    .chart-card {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .chart-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .chart-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 145px 1fr 112px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 11px;
+      font-size: 0.82rem;
+    }
+
+    .bar-label {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .bar-track {
+      position: relative;
+      height: 22px;
+      background: rgba(11, 15, 23, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .zero-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 72%;
+      width: 2px;
+      background: rgba(226, 232, 240, 0.45);
+      z-index: 2;
+    }
+
+    .bar-fill {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      border-radius: 4px;
+    }
+
+    .bar-fill.pos {
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+    }
+
+    .bar-fill.neg {
+      background: linear-gradient(90deg, #f87171, rgba(248, 113, 113, 0.55));
+    }
+
+    .bar-val {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      text-align: right;
+    }
+
+    .bar-val.muted {
+      color: var(--warn);
+    }
+
+    .chart-axis {
+      display: flex;
+      justify-content: space-between;
+      margin-left: 155px;
+      margin-right: 122px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* =====================================================================
+       Screenshot Lightbox Modal (Only interactive feature on the page)
+       ===================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 1000;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: min(1150px, 95vw);
+      max-height: 88vh;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+      cursor: default;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.9);
+      color: var(--text);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--accent);
+    }
+
+    /* =====================================================================
+       Footer
+       ===================================================================== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* =====================================================================
+       Responsive Adjustments
+       ===================================================================== */
+    @media (max-width: 860px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .kpi-strip {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .project-card {
+        padding: 22px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .bar-row {
+        grid-template-columns: 120px 1fr 94px;
+      }
+      .chart-axis {
+        margin-left: 130px;
+        margin-right: 104px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .bar-val {
+        text-align: left;
+      }
+      .chart-axis {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       HERO SECTION
+       =================================================================== -->
+  <header class="hero-bg">
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Charalambos Balachamis</span>
+        </div>
+        <div class="nav-links">
+          <a href="#retention">Retention Uplift</a>
+          <a href="#maritime">Maritime Forecasting</a>
+          <a href="#thesis">EU Thesis</a>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <h1>
+          Turning data into<br />
+          <span class="grad">clear business decisions</span>
+        </h1>
+        <p class="hero-sub">
+          Junior Data Analyst with an MSc in Applied Economics &amp; Data Analysis.
+          I build clean SQL schemas, reproducible Python/R models, and Power BI dashboards.
+        </p>
+
+        <div class="pills">
+          <span class="pill">MSc 8.45/10</span>
+          <span class="pill">Thesis 10.0/10</span>
+          <span class="pill">SQL • Python • R • Power BI</span>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/CharalambosBalachamis" target="_blank" rel="noopener">
+            GitHub Profile ↗
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/charalambos-balachamis" target="_blank" rel="noopener">
+            LinkedIn ↗
+          </a>
+          <a class="btn" href="mailto:charalambosbalak@gmail.com">
+            Email Me
+          </a>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =================================================================
+         PROJECT 01 — RETENTION UPLIFT MODELING
+         ================================================================= -->
+    <section id="retention" class="project-card">
+      <div class="eyebrow">Project 01 • SQL (DuckDB) • Python • Power BI</div>
+      <div class="card-header">
+        <div>
+          <h2>Customer Retention Uplift Modeling</h2>
+          <p class="outcome-line">
+            Targeting 686 persuadable users turned a -83.6% mass-outreach loss into +670.1% ROI.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="btn" href="https://github.com/CharalambosBalachamis/igaming-causal-uplift" target="_blank" rel="noopener">
+            GitHub Repo ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-value pos">+670.1%</div>
+          <div class="kpi-label">Simulated Campaign ROI</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value pos">+€22.99K</div>
+          <div class="kpi-label">Net Incremental Profit</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value accent">686 / 3,569</div>
+          <div class="kpi-label">Targeted Users (19.2%)</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <ul class="bullet-list">
+          <li><strong>Problem:</strong> Standard churn models waste €5 retention bonuses on customers who churn anyway and can irritate customers who would have stayed.</li>
+          <li><strong>What I built:</strong> A DuckDB/SQL-to-Python pipeline comparing S-, T-, and X-Learners (<code>scikit-learn</code>), exporting scored segments to Power BI at a 2% break-even threshold (€5 offer / €250 LTV).</li>
+          <li><strong>Honest caveat:</strong> Built on the public Orange Belgium telecom churn benchmark (OpenML <code>45580</code>, <code>N = 11,896</code>) — not proprietary iGaming data — with mild covariate imbalance (<code>Max SMD = 0.2361</code>).</li>
+        </ul>
+
+        <div class="img-frame" data-lightbox="assets/igaming_dashboard.png" data-alt="Retention Uplift Power BI Dashboard">
+          <img src="assets/igaming_dashboard.png" alt="Power BI Retention Uplift Dashboard showing 686 targeted users, €3.43K cost, €22.99K net profit, and 670.1% ROI" />
+          <div class="img-caption">
+            <span>Power BI Dashboard (Orange Belgium Benchmark)</span>
+            <span>Click to zoom 🔍</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PROJECT 02 — MARITIME DRY BULK FORECASTING
+         ================================================================= -->
+    <section id="maritime" class="project-card">
+      <div class="eyebrow">Project 02 • PostgreSQL • XGBoost • Power BI</div>
+      <div class="card-header">
+        <div>
+          <h2>Maritime Dry Bulk TCE Forecasting</h2>
+          <p class="outcome-line">
+            Chronological XGBoost forecasting explained 86.1% of unseen daily vessel earnings variance across 3 ship classes.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="btn" href="https://github.com/CharalambosBalachamis/group_project_maritime" target="_blank" rel="noopener">
+            GitHub Repo ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-value pos">0.8613</div>
+          <div class="kpi-label">Out-of-Sample Test R²</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value accent">$14,755</div>
+          <div class="kpi-label">Test MAE per Day</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value">1,865</div>
+          <div class="kpi-label">Voyages (Mean TCE $84.9K)</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <ul class="bullet-list">
+          <li><strong>Problem:</strong> Comparing daily shipping earnings across Capesize, Panamax, and Supramax vessels requires separating voyage economics (fuel &amp; port costs) from fixed daily OPEX.</li>
+          <li><strong>What we built:</strong> A PostgreSQL star schema, reporting view for <em>Time Charter Equivalent (TCE)</em>, chronological 80/20 XGBoost model (<code>train = 1,492 / test = 373</code>), and Power BI dashboard tagged with <code>dataset_split</code>.</li>
+          <li><strong>Honest caveat:</strong> 3-person group project (with Nikoletta Moirouli &amp; Ioannis Andronidis) using synthetic data (2021–2023) designed to mirror realistic dry bulk volatility.</li>
+        </ul>
+
+        <div class="img-frame" data-lightbox="assets/maritime_dashboard.png" data-alt="Maritime Freight Rate Power BI Dashboard">
+          <img src="assets/maritime_dashboard.png" alt="Power BI Maritime Dashboard comparing Actual TCE 84.92K vs Predicted TCE 87.11K across vessel classes and routes" />
+          <div class="img-caption">
+            <span>Power BI Portfolio &amp; Route Overview (Synthetic Data)</span>
+            <span>Click to zoom 🔍</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PROJECT 03 — MSc THESIS
+         ================================================================= -->
+    <section id="thesis" class="project-card">
+      <div class="eyebrow">Project 03 • MSc Thesis (10.0/10) • R &amp; Econometrics</div>
+      <div class="card-header">
+        <div>
+          <h2>Productivity and employment in high skilled sectors</h2>
+          <p class="outcome-line">
+            Across 232 EU regions, high-tech jobs boosted productivity in Western Europe (+0.172 SD) with no significant effect in CEE.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://nemertes.library.upatras.gr/items/85daa0c6-bd24-40ae-8921-ad71e1b934f7" target="_blank" rel="noopener">
+            Read Thesis ↗
+          </a>
+          <a class="btn" href="https://github.com/CharalambosBalachamis/thesis-econometrics" target="_blank" rel="noopener">
+            GitHub Repo ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-value pos">+0.111**</div>
+          <div class="kpi-label">2SLS Causal Effect (SD)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value accent">232</div>
+          <div class="kpi-label">EU NUTS-2 Regions (2000–2023)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-value">10.0 / 10</div>
+          <div class="kpi-label">Official Thesis Grade</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <ul class="bullet-list">
+          <li><strong>Problem:</strong> Plain correlations cannot tell whether high-tech employment raises regional productivity or whether tech firms simply cluster in already-wealthy cities.</li>
+          <li><strong>What I built:</strong> A reproducible R (<code>fixest</code>) pipeline splicing 23 years of Eurostat data with a Shift-Share (Bartik) Instrumental Variable interacting 2001–2003 regional shares with leave-one-out national growth.</li>
+          <li><strong>Honest caveat:</strong> Main specs use country + year fixed effects and linear trends (earlier <code>geo</code>-FE specs are archived in the repo); CEE has a borderline weak first stage (<code>F = 9.56</code>) and North is small (<code>N = 46</code>).</li>
+        </ul>
+
+        <div class="chart-card">
+          <div class="chart-title">Standardized Effect of High-Tech Employment on Productivity (SD)</div>
+          <div class="chart-sub">Zero line = no effect. Positive bars show gain per +1 SD high-tech share.</div>
+
+          <div class="bar-row">
+            <div class="bar-label">OLS (Solow + Trend)</div>
+            <div class="bar-track">
+              <div class="zero-line"></div>
+              <div class="bar-fill pos" style="left: 72%; width: 15.25%;"></div>
+            </div>
+            <div class="bar-val">+0.122***</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">2SLS Bartik IV</div>
+            <div class="bar-track">
+              <div class="zero-line"></div>
+              <div class="bar-fill pos" style="left: 72%; width: 13.88%;"></div>
+            </div>
+            <div class="bar-val">+0.111**</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">EU-15 Core (IV)</div>
+            <div class="bar-track">
+              <div class="zero-line"></div>
+              <div class="bar-fill pos" style="left: 72%; width: 16.25%;"></div>
+            </div>
+            <div class="bar-val">+0.130***</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">West Core (IV)</div>
+            <div class="bar-track">
+              <div class="zero-line"></div>
+              <div class="bar-fill pos" style="left: 72%; width: 21.5%;"></div>
+            </div>
+            <div class="bar-val">+0.172***</div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">CEE States (IV)</div>
+            <div class="bar-track">
+              <div class="zero-line"></div>
+              <div class="bar-fill neg" style="left: 16.25%; width: 55.75%;"></div>
+            </div>
+            <div class="bar-val muted">-0.446 n.s. (F=9.56)</div>
+          </div>
+
+          <div class="chart-axis">
+            <span>-0.55</span>
+            <span>0.00</span>
+            <span>+0.22</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      Charalambos Balachamis • Athens, Greece •
+      <a href="mailto:charalambosbalak@gmail.com" style="color: var(--accent);">charalambosbalak@gmail.com</a> •
+      Built with plain HTML, CSS &amp; vanilla JS
+    </div>
+  </footer>
+
+  <!-- Clickable Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Dashboard preview">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close zoom">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script>
+    // Screenshot zoom lightbox (only interactive element on the page)
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll("[data-lightbox]").forEach((frame) => {
+      frame.addEventListener("click", () => {
+        lightboxImg.src = frame.getAttribute("data-lightbox");
+        lightboxImg.alt = frame.getAttribute("data-alt") || "Dashboard preview";
+        lightbox.classList.add("open");
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
